@@ -12,7 +12,7 @@ composer require jdz/template
 
 - PHP 8.2 or higher
 - jdz/data ^2.0
-- twig/twig ^3.0
+- twig/twig ^3.31.1
 
 ## Usage
 
@@ -81,6 +81,7 @@ composer test
 
 ## Changelog
 
+- **1.0.4** — **security**: requires `twig/twig ^3.31.1`; earlier 3.x releases can skip autoescaping for a variable named like a macro import alias of another scope (CVE-2026-133771, fixed in 3.31.0).
 - **1.0.3** — `mergeHtmlAttributes()` HTML-escapes every attribute value (a `"` used to become `\"`, which HTML does not read: the attribute ended there); entities already in a value are kept.
 - **1.0.2** — `TemplateData::pushToArray()` without a key appends the value (it was dropped).
 
