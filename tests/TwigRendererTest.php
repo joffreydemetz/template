@@ -108,4 +108,16 @@ class TwigRendererTest extends TestCase
 
         $renderer->loadTwig();
     }
+
+    /** 1.1.0: a layout name with a NUL byte is skipped (PHP 8.6 file_exists() throws a ValueError) */
+    public function testLayoutNameWithNulIsSkipped(): void
+    {
+        $renderer = $this->createRenderer();
+        $renderer->viewLayouts = ["bad\0name", 'simple'];
+        $renderer->data = ['name' => 'World'];
+
+        $renderer->loadTwig();
+
+        $this->assertSame('Hello, World!', trim($renderer->render()));
+    }
 }

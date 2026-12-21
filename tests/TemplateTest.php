@@ -161,4 +161,14 @@ class TemplateTest extends TestCase
         $this->assertFalse($data->has('typeClass'), 'typeClass is consumed');
         $this->assertSame('page', $template->getTheme(), 'a template other than main is its own theme');
     }
+
+    /** 1.1.0: a body class of white space only, form feed included, is dropped on every PHP version */
+    public function testFormFeedBodyClassIsDropped(): void
+    {
+        $template = new ConcreteTemplate('main');
+        $template->mockBodyClasses = ["\f", 'page'];
+        $template->load();
+
+        $this->assertSame('page', $template->getData()->get('bodyclass'));
+    }
 }

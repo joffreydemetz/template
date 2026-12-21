@@ -10,7 +10,7 @@ composer require jdz/template
 
 ## Requirements
 
-- PHP 8.2 or higher
+- PHP 8.2 or higher (tested on 8.2 to 8.6)
 - jdz/data ^2.0
 - twig/twig ^3.31.1
 
@@ -59,9 +59,9 @@ Namespace `JDZ\Template\`.
 | `ViewData` | `JDZ\Utils\Data` for a view, with `addJsTranslation()` / `addJsTranslations()` (stored under `i18n`). |
 | `MetasData` | Page metadata bag (title, description, Open Graph…): `set()`, `sets()`, `append()`, `get()`, `def()`, `has()`, `erase()`, `all()`. |
 | `TwigRenderer` | `new TwigRenderer(bool $debug = false, ?string $cacheDir = null)`; set `layoutPath`, `viewLayouts`, `data` (and optionally `timezone`), then `loadTwig()`, `addTwigExtension()`, `render()`. Views are resolved as `<layoutPath>/views/<layout>.tmpl`, first match wins. |
-| `Extension\MergeAttributesTwigExtension` | Twig function `mergeHtmlAttributes(attrs)` — renders an attribute map as ` key="value"` pairs (array `class` values are joined); every value is HTML-escaped (`ENT_QUOTES`, without re-encoding entities already in it). |
+| `Extension\MergeAttributesTwigExtension` | Twig function `mergeHtmlAttributes(attrs)` — renders an attribute map as ` key="value"` pairs. An array value is joined with spaces, duplicates removed (`class`, `rel`…); every value is HTML-escaped (`ENT_QUOTES`, without re-encoding entities already in it); a key that is not an HTML attribute name is dropped. |
 | `Extension\RendererExtension` | Post-render hook (`Contract\RendererExtensionInterface::render(string $body): string`); the base class returns the body unchanged. |
-| `Extension\NoFollowLinksRendererExtension` | Post-render pass that adds `target="_blank"` and `rel="nofollow"` to `mailto:` and `tel:` links. |
+| `Extension\NoFollowLinksRendererExtension` | Post-render pass over `mailto:` and `tel:` links: it sets `target="_blank"` and `rel="nofollow"` (replacing a `target` or `rel` already there) and keeps the link's other attributes, written double-quoted. Every other anchor is left byte-identical; external links do not get `nofollow`. |
 
 ## Examples
 
@@ -81,9 +81,7 @@ composer test
 
 ## Changelog
 
-- **1.0.4** — **security**: requires `twig/twig ^3.31.1`; earlier 3.x releases can skip autoescaping for a variable named like a macro import alias of another scope (CVE-2026-133771, fixed in 3.31.0).
-- **1.0.3** — `mergeHtmlAttributes()` HTML-escapes every attribute value (a `"` used to become `\"`, which HTML does not read: the attribute ended there); entities already in a value are kept.
-- **1.0.2** — `TemplateData::pushToArray()` without a key appends the value (it was dropped).
+See [CHANGELOG.md](CHANGELOG.md); [UPGRADE.md](UPGRADE.md) lists what 2.0.0 changes.
 
 ## License
 

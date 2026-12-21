@@ -14,7 +14,10 @@
     ],
     "keywords": [
         "JDZ",
-        "template"
+        "template",
+        "twig",
+        "renderer",
+        "html"
     ],
     "require": {
         "php": ">=8.2",

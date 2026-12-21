@@ -66,4 +66,12 @@ class MetasDataTest extends TestCase
         $this->assertSame('Updated OG', $og['title']);
         $this->assertSame('website', $og['type']);
     }
-}
+
+    /** 1.1.0: erase() removes a meta holding null too */
+    public function testEraseRemovesNullMeta(): void
+    {
+        $this->metas->set('robots', null);
+        $this->metas->erase('robots');
+
+        $this->assertArrayNotHasKey('robots', $this->metas->all());
+    }}

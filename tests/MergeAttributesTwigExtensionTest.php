@@ -112,4 +112,51 @@ class MergeAttributesTwigExtensionTest extends TestCase
         $this->assertStringContainsString('data-id="42"', $output);
         $this->assertStringContainsString('>Content</div>', $output);
     }
-}
+
+    /** 1.1.0: an array value is joined for any attribute, not only class (it threw a TypeError) */
+    public function testArrayValueForAnyAttribute(): void
+    {
+        $callable = $this->ext->getFunctions()[0]->getCallable();
+
+        $this->assertSame(' rel="noopener nofollow"', $callable(['rel' => ['noopener', 'nofollow', 'noopener']]));
+    }
+
+    /** 1.1.0: a key that is not a valid attribute name is dropped */
+    public function testInvalidAttributeNameIsDropped(): void
+    {
+        $callable = $this->ext->getFunctions()[0]->getCallable();
+
+        $this->assertSame(' data-ok="z"', $callable(['on"x><b' => 'y', 'a b' => 'y', '' => 'y', 'data-ok' => 'z']));
+    }
+
+    /** int and float values are written as strings */
+    public function testScalarValues(): void
+    {
+        $callable = $this->ext->getFunctions()[0]->getCallable();
+
+        $this->assertSame(' data-id="5" data-r="1.5"', $callable(['data-id' => 5, 'data-r' => 1.5]));
+    }
+
+    /** 1.1.0: a form feed is trimmed on every PHP version (PHP 8.6 trim() strips it, 8.2-8.5 did not) */
+    public function testFormFeedIsTrimmed(): void
+    {
+        $callable = $this->ext->getFunctions()[0]->getCallable();
+
+        $this->assertSame(' title="x"', $callable(['title' => "\f x \f"]));
+    }
+
+    /** 1.1.0: 0 and '0' are written as "0" (they were written as "") */
+    public function testZeroValuesAreKept(): void
+    {
+        $callable = $this->ext->getFunctions()[0]->getCallable();
+
+        $this->assertSame(' tabindex="0" value="0" data-r="0" title=""', $callable(['tabindex' => 0, 'value' => '0', 'data-r' => 0.0, 'title' => null]));
+    }
+
+    /** 1.1.0: an array value joining to '0' is kept (it was dropped); an empty one is still dropped */
+    public function testArrayJoiningToZeroIsKept(): void
+    {
+        $callable = $this->ext->getFunctions()[0]->getCallable();
+
+        $this->assertSame(' class="0"', $callable(['class' => ['0'], 'rel' => []]));
+    }}

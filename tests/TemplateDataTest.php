@@ -104,4 +104,21 @@ class TemplateDataTest extends TestCase
         $this->assertFalse(isset($data['title']));
         $this->assertNull($data['title']);
     }
-}
+
+    /** 1.1.0: addTypeClass() after the list was erased (Template::load() does) starts a new list (it was a TypeError) */
+    public function testAddTypeClassAfterErase(): void
+    {
+        $this->data->erase('typeClass');
+        $this->data->addTypeClass('page');
+
+        $this->assertSame(['page'], $this->data->get('typeClass'));
+    }
+
+    /** 1.1.0: $data[] = $x throws an InvalidArgumentException that says why (it was a TypeError) */
+    public function testAppendFormThrows(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('$data[]');
+
+        $this->data[] = 'x';
+    }}
