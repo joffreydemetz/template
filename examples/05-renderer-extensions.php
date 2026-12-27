@@ -2,7 +2,7 @@
 
 /**
  * Example: Renderer Extensions
- * 
+ *
  * Demonstrates post-processing rendered HTML with
  * RendererExtension and NoFollowLinksRendererExtension.
  */

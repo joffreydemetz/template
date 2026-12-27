@@ -74,4 +74,5 @@ class MetasDataTest extends TestCase
         $this->metas->erase('robots');
 
         $this->assertArrayNotHasKey('robots', $this->metas->all());
-    }}
+    }
+}

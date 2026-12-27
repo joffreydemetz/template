@@ -2,7 +2,7 @@
 
 /**
  * Example: MetasData Usage
- * 
+ *
  * Demonstrates the MetasData class for managing
  * page metadata (title, description, Open Graph, etc.).
  */

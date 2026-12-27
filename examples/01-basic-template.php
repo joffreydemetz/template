@@ -2,7 +2,7 @@
 
 /**
  * Example: Basic Template Usage
- * 
+ *
  * Demonstrates how to create a concrete template class,
  * load data, set body classes and themes.
  */

@@ -96,7 +96,7 @@ class NoFollowLinksRendererExtensionTest extends TestCase
     {
         $this->assertSame(
             '<a href="mailto:a@b.c" class="x" target="_blank" rel="nofollow">A</a>',
-            $this->ext->render('<a href="mailto:a@b.c" class="x">A</a>')
+            $this->ext->render('<a href="mailto:a@b.c" class="x">A</a>'),
         );
     }
 
@@ -105,7 +105,7 @@ class NoFollowLinksRendererExtensionTest extends TestCase
     {
         $this->assertSame(
             '<a target="_blank" href="tel:123" rel="nofollow">C</a>',
-            $this->ext->render('<a target="_self" href="tel:123">C</a>')
+            $this->ext->render('<a target="_self" href="tel:123">C</a>'),
         );
     }
 
@@ -114,7 +114,7 @@ class NoFollowLinksRendererExtensionTest extends TestCase
     {
         $this->assertSame(
             '<a href="mailto:a@b.c" download data-id="5" title="say &quot;hi&quot;" target="_blank" rel="nofollow">A</a>',
-            $this->ext->render("<a href='mailto:a@b.c' download data-id=5 title='say \"hi\"'>A</a>")
+            $this->ext->render("<a href='mailto:a@b.c' download data-id=5 title='say \"hi\"'>A</a>"),
         );
     }
 
@@ -132,7 +132,7 @@ class NoFollowLinksRendererExtensionTest extends TestCase
     {
         $this->assertSame(
             "<a href=\"tel:123\" target=\"_blank\" rel=\"nofollow\">Call\nus</a>",
-            $this->ext->render("<a href=\"tel:123\">Call\nus</a>")
+            $this->ext->render("<a href=\"tel:123\">Call\nus</a>"),
         );
     }
 
@@ -141,7 +141,7 @@ class NoFollowLinksRendererExtensionTest extends TestCase
     {
         $this->assertSame(
             '<a href="tel:0" target="_blank" rel="nofollow">0</a>',
-            $this->ext->render('<a href="tel:0">0</a>')
+            $this->ext->render('<a href="tel:0">0</a>'),
         );
     }
 
@@ -156,8 +156,8 @@ class NoFollowLinksRendererExtensionTest extends TestCase
         try {
             $result = $this->ext->render($body);
         } finally {
-            ini_set('pcre.backtrack_limit', (string)$limit);
-            ini_set('pcre.jit', (string)$jit);
+            ini_set('pcre.backtrack_limit', (string) $limit);
+            ini_set('pcre.jit', (string) $jit);
         }
 
         $this->assertSame($body, $result);
@@ -168,7 +168,7 @@ class NoFollowLinksRendererExtensionTest extends TestCase
     {
         $this->assertSame(
             '<a href="mailto:a@b.c" title="a>b" data-x="c>d" target="_blank" rel="nofollow">A</a>',
-            $this->ext->render("<a href=\"mailto:a@b.c\" title=\"a>b\" data-x='c>d'>A</a>")
+            $this->ext->render("<a href=\"mailto:a@b.c\" title=\"a>b\" data-x='c>d'>A</a>"),
         );
         $other = '<a href="/x" title="a>b">B</a>';
         $this->assertSame($other, $this->ext->render($other));

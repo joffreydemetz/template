@@ -121,4 +121,5 @@ class TemplateDataTest extends TestCase
         $this->expectExceptionMessage('$data[]');
 
         $this->data[] = 'x';
-    }}
+    }
+}

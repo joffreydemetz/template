@@ -11,20 +11,20 @@ use JDZ\Template\TemplateData;
  */
 interface TemplateInterface
 {
-  /**
-   * Prepares the template data for rendering.
-   *
-   * @return static
-   */
-  public function load(): static;
+    /**
+     * Prepares the template data for rendering.
+     *
+     * @return static
+     */
+    public function load(): static;
 
-  /**
-   * Returns the template name.
-   */
-  public function getName(): string;
+    /**
+     * Returns the template name.
+     */
+    public function getName(): string;
 
-  /**
-   * Returns the template data.
-   */
-  public function getData(): TemplateData;
+    /**
+     * Returns the template data.
+     */
+    public function getData(): TemplateData;
 }

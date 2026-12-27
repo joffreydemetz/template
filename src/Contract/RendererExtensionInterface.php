@@ -9,11 +9,11 @@ namespace JDZ\Template\Contract;
  */
 interface RendererExtensionInterface
 {
-  /**
-   * Transforms a rendered body.
-   *
-   * @param string $body The rendered output
-   * @return string The transformed output
-   */
-  public function render(string $body): string;
+    /**
+     * Transforms a rendered body.
+     *
+     * @param string $body The rendered output
+     * @return string The transformed output
+     */
+    public function render(string $body): string;
 }

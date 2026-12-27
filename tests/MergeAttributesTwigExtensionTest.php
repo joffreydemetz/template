@@ -159,4 +159,5 @@ class MergeAttributesTwigExtensionTest extends TestCase
         $callable = $this->ext->getFunctions()[0]->getCallable();
 
         $this->assertSame(' class="0"', $callable(['class' => ['0'], 'rel' => []]));
-    }}
+    }
+}

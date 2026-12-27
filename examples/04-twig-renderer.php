@@ -2,7 +2,7 @@
 
 /**
  * Example: TwigRenderer Usage
- * 
+ *
  * Demonstrates rendering Twig templates with the TwigRenderer,
  * including layout fallbacks and custom extensions.
  */
@@ -16,7 +16,7 @@ use JDZ\Template\Extension\MergeAttributesTwigExtension;
 
 $renderer = new TwigRenderer(
     debug: true,     // Enable debug mode
-    cacheDir: null   // No caching (use a path in production)
+    cacheDir: null,   // No caching (use a path in production)
 );
 
 // Configure paths — point to the example templates
