@@ -33,7 +33,7 @@ class HomeTemplate extends Template
 
 // Auto-detects name from class: "homeTemplate"
 $template = new HomeTemplate();
-$template->theme = 'dark';
+$template->setTheme('dark');
 $template->load();
 
 echo "Template Name: " . $template->getName() . PHP_EOL;

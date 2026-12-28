@@ -21,7 +21,6 @@ $renderer = new TwigRenderer(
 
 // Configure paths — point to the example templates
 $renderer->layoutPath = __DIR__ . '/templates';
-$renderer->layoutFolder = 'views';
 $renderer->timezone = 'Europe/Paris';
 
 // --- 2. Render a simple template ---

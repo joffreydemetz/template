@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JDZ\Template\Extension;
 
 use JDZ\Template\Contract\RendererExtensionInterface;

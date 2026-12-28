@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JDZ\Template\Tests;
 
 use JDZ\Template\Extension\NoFollowLinksRendererExtension;
@@ -172,5 +174,23 @@ class NoFollowLinksRendererExtensionTest extends TestCase
         );
         $other = '<a href="/x" title="a>b">B</a>';
         $this->assertSame($other, $this->ext->render($other));
+    }
+
+    /** 2.0.0: the words of an existing rel are kept (they were replaced) */
+    public function testNoFollowJoinsTheRel(): void
+    {
+        foreach ([
+            'rel="noopener"' => 'rel="noopener nofollow"',
+            "REL='me  noopener'" => 'REL="me  noopener nofollow"',
+            'rel="NoFollow me"' => 'rel="NoFollow me"',
+            'rel="xnofollow"' => 'rel="xnofollow nofollow"',
+            'rel=" "' => 'rel="nofollow"',
+            'rel' => 'rel="nofollow"',
+        ] as $rel => $expected) {
+            $this->assertSame(
+                '<a href="tel:1" ' . $expected . ' target="_blank">C</a>',
+                $this->ext->render('<a href="tel:1" ' . $rel . '>C</a>'),
+            );
+        }
     }
 }

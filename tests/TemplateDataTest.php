@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JDZ\Template\Tests;
 
 use JDZ\Template\TemplateData;
@@ -121,5 +123,26 @@ class TemplateDataTest extends TestCase
         $this->expectExceptionMessage('$data[]');
 
         $this->data[] = 'x';
+    }
+
+    /** strict_types: a template may read any key */
+    public function testAnOffsetThatIsNoString(): void
+    {
+        $this->data[7] = 'seven';
+
+        $this->assertTrue(isset($this->data[7]));
+        $this->assertSame(['seven', 'seven'], [$this->data[7], $this->data['7']]);
+        $this->assertFalse(isset($this->data[null]));
+        $this->assertNull($this->data[1.5]);
+
+        unset($this->data[7]);
+        $this->assertFalse(isset($this->data['7']));
+    }
+
+    public function testTheTypeClassesAreComparedAsTheyAre(): void
+    {
+        $this->data->addTypeClass('1e1')->addTypeClass('10')->addTypeClass('10');
+
+        $this->assertSame(['1e1', '10'], $this->data->get('typeClass'));
     }
 }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JDZ\Template;
 
 use JDZ\Utils\Data;
@@ -20,14 +22,13 @@ class ViewData extends Data
      * A string key adds that key with its value; an int key adds the value as a
      * translation key with a null text.
      *
-     * @param array<int|string, string|null> $translations
-     * @return static
+     * @param array<int|string, string|int|float|bool|\Stringable|null> $translations
      */
-    public function addJsTranslations(array $translations)
+    public function addJsTranslations(array $translations): static
     {
         foreach ($translations as $key => $value) {
             if (is_int($key)) {
-                $this->addJsTranslation($value);
+                $this->addJsTranslation((string) $value);
             } else {
                 $this->addJsTranslation($key, $value);
             }
@@ -38,13 +39,11 @@ class ViewData extends Data
     /**
      * Sets the JavaScript translation `i18n[<key>]`, replacing any previous one.
      *
-     * The key is used as is, not split on dots.
-     *
-     * @return static
+     * The key is used as is, not split on dots; the text is kept as a string, or null.
      */
-    public function addJsTranslation(string $key, ?string $value = null)
+    public function addJsTranslation(string $key, string|int|float|bool|\Stringable|null $value = null): static
     {
-        $this->data['i18n'][$key] = $value;
+        $this->data['i18n'][$key] = null === $value ? null : (string) $value;
         return $this;
     }
 }

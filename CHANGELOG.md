@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0.0 — 2026-12-28
+
+Requires PHP 8.5 (tested on 8.5 and 8.6), `jdz/data ^3.0` and `twig/twig ^3.32.1`, the release that fixes Twig's latest advisories. Read [UPGRADE.md](UPGRADE.md) before moving from 1.x.
+
+- `mergeHtmlAttributes()` writes `true` as a bare attribute (`disabled`) and leaves a `false` one out. It wrote `disabled="false"`, which disables the field: a boolean attribute is on when present. The word stays in `aria-*`, `data-*`, `contenteditable`, `draggable`, `spellcheck` and `writingsuggestions`. PHP code can call it as `MergeAttributesTwigExtension::merge()`.
+- `NoFollowLinksRendererExtension` adds `nofollow` to the `rel` of a `mailto:` or `tel:` link; it replaced it, so `noopener` was lost.
+- Every method declares its return type and every file `strict_types=1`. What the bags accept does not change: a `TemplateData` offset that is an int, a numeric meta key, a translation given as a number.
+- `Template::$name`, `$data`, `$theme`, `TwigRenderer::$layout` and `MetasData::$data` are read-only from outside.
+- Removed: `TwigRenderer::$layoutFolder` and `$template`, which nothing read, and `MergeAttributesTwigExtension::getName()`, which Twig 3 does not call.
+- PHPUnit 13.
+
 ## 1.1.0 — 2026-12-20
 
 PHP 8.2 to 8.6 compatibility; still `php >=8.2`. Read [UPGRADE.md](UPGRADE.md) for what 2.0.0 changes.

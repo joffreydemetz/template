@@ -1,8 +1,9 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JDZ\Template;
 
-use ArrayAccess;
 use JDZ\Utils\Data as jData;
 
 /**
@@ -30,7 +31,7 @@ class TemplateData extends jData implements \ArrayAccess
      */
     public function offsetExists(mixed $path): bool
     {
-        return $this->has($path);
+        return $this->has(self::path($path));
     }
 
     /**
@@ -40,7 +41,7 @@ class TemplateData extends jData implements \ArrayAccess
      */
     public function offsetGet(mixed $path): mixed
     {
-        return $this->get($path);
+        return $this->get(self::path($path));
     }
 
     /**
@@ -57,7 +58,7 @@ class TemplateData extends jData implements \ArrayAccess
             throw new \InvalidArgumentException('TemplateData has no append form: $data[] = $value needs a key');
         }
 
-        $this->set($path, $value);
+        $this->set(self::path($path), $value);
     }
 
     /**
@@ -67,7 +68,7 @@ class TemplateData extends jData implements \ArrayAccess
      */
     public function offsetUnset(mixed $path): void
     {
-        $this->erase($path);
+        $this->erase(self::path($path));
     }
 
     /**
@@ -76,9 +77,8 @@ class TemplateData extends jData implements \ArrayAccess
      * Nested arrays are merged key by key; keys are used as is, not split on dots.
      *
      * @param array<string, mixed> $data
-     * @return static
      */
-    public function append(array $data)
+    public function append(array $data): static
     {
         $this->data = array_replace_recursive($this->data, $data);
         return $this;
@@ -94,10 +94,9 @@ class TemplateData extends jData implements \ArrayAccess
      * @param string $var Top-level data key
      * @param mixed $value Value to add
      * @param string|int|null $key Key in the array, null to append
-     * @return static
      * @throws \RuntimeException When the entry holds a non-empty value that is not an array
      */
-    public function pushToArray(string $var, mixed $value, string|int|null $key = null)
+    public function pushToArray(string $var, mixed $value, string|int|null $key = null): static
     {
         if (empty($this->data[$var])) {
             $this->data[$var] = [];
@@ -118,19 +117,25 @@ class TemplateData extends jData implements \ArrayAccess
     /**
      * Adds a class to the `typeClass` list, which Template::load() turns into body
      * classes; a class already listed is not added again.
-     *
-     * @return static
      */
-    public function addTypeClass(string $typeClass)
+    public function addTypeClass(string $typeClass): static
     {
         // Template::load() erases the list: start a new one
         if (!isset($this->data['typeClass']) || !is_array($this->data['typeClass'])) {
             $this->data['typeClass'] = [];
         }
 
-        if (!in_array($typeClass, $this->data['typeClass'])) {
+        if (!in_array($typeClass, $this->data['typeClass'], true)) {
             $this->data['typeClass'][] = $typeClass;
         }
         return $this;
+    }
+
+    /**
+     * A template may use any key: `$data[0]` is the path '0', a null key is ''.
+     */
+    private static function path(mixed $path): string
+    {
+        return \is_scalar($path) ? (string) $path : '';
     }
 }

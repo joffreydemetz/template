@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JDZ\Template;
 
 use JDZ\Template\Contract\TemplateInterface;
@@ -15,13 +17,13 @@ use JDZ\Template\Contract\TemplateInterface;
 abstract class Template implements TemplateInterface
 {
     /** Template name; derived from the class name when none is given */
-    public string $name;
+    public protected(set) string $name;
     /** Data handed to the view */
-    public TemplateData $data;
+    public protected(set) TemplateData $data;
     /** @var string[] Body classes, joined into the `bodyclass` data key by load() */
     protected array $bodyClasses;
     /** Theme; adds a `theme-<theme>` body class, empty for none */
-    public string $theme = '';
+    public protected(set) string $theme = '';
 
     /**
      * @param string|null $name Template name; null or empty derives it from the class name (see parseName())
@@ -54,8 +56,6 @@ abstract class Template implements TemplateInterface
 
     /**
      * Sets the theme; load() adds a `theme-<theme>` body class for it.
-     *
-     * @return static
      */
     public function setTheme(string $theme): static
     {
@@ -76,8 +76,6 @@ abstract class Template implements TemplateInterface
 
     /**
      * Replaces the template data.
-     *
-     * @return static
      */
     public function setData(TemplateData $data): static
     {
@@ -97,7 +95,6 @@ abstract class Template implements TemplateInterface
      * Replaces the body classes.
      *
      * @param string[] $bodyClasses
-     * @return static
      */
     public function setBodyClasses(array $bodyClasses): static
     {
@@ -126,8 +123,6 @@ abstract class Template implements TemplateInterface
      * - duplicates are removed (the last occurrence is kept) and blank entries dropped.
      * The classes are joined with a space into the `bodyclass` data key. The theme and
      * body class properties keep the computed values.
-     *
-     * @return static
      */
     public function load(): static
     {

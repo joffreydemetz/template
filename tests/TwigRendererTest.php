@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JDZ\Template\Tests;
 
 use JDZ\Template\TwigRenderer;
@@ -19,7 +21,6 @@ class TwigRendererTest extends TestCase
     {
         $renderer = new TwigRenderer($debug);
         $renderer->layoutPath = $this->fixturesPath;
-        $renderer->layoutFolder = 'views';
 
         return $renderer;
     }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JDZ\Template\Contract;
 
 use JDZ\Template\TemplateData;
@@ -13,8 +15,6 @@ interface TemplateInterface
 {
     /**
      * Prepares the template data for rendering.
-     *
-     * @return static
      */
     public function load(): static;
 

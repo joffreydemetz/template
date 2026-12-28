@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JDZ\Template\Extension;
 
 /**
@@ -24,9 +26,9 @@ class NoFollowLinksRendererExtension extends RendererExtension
      * Rewrites the mailto: and tel: anchors of an HTML body.
      *
      * An anchor changes only when its href, trimmed, starts with `mailto:` or `tel:`
-     * (any case) followed by at least one character. Its target becomes `_blank` and
-     * its rel `nofollow`: an existing value is replaced (the attribute name kept as
-     * written), a missing attribute is added at the end. The other attributes are kept
+     * (any case) followed by at least one character. Its target becomes `_blank` (an
+     * existing one is replaced) and `nofollow` joins the words of its rel (`noopener` is
+     * kept); a missing attribute is added at the end. The other attributes are kept
      * in their order; every attribute is written back double-quoted (a `"` in a value
      * as `&quot;`, a boolean attribute bare), the link content is untouched. Every other
      * anchor is returned byte-identical. On a PCRE failure (backtrack limit on a very
@@ -44,7 +46,8 @@ class NoFollowLinksRendererExtension extends RendererExtension
             }
 
             $attrs[$this->findAttribute($attrs, 'target') ?? 'target'] = '_blank';
-            $attrs[$this->findAttribute($attrs, 'rel') ?? 'rel'] = 'nofollow';
+            $rel = $this->findAttribute($attrs, 'rel') ?? 'rel';
+            $attrs[$rel] = $this->withNoFollow($attrs[$rel] ?? '');
 
             return '<a' . $this->mergeTagAttributes($attrs) . '>' . $m[2] . '</a>';
         }, $body);
@@ -81,6 +84,16 @@ class NoFollowLinksRendererExtension extends RendererExtension
         }
 
         return null;
+    }
+
+    /**
+     * The words of a rel attribute, `nofollow` added when it is not one of them.
+     */
+    private function withNoFollow(string|true $rel): string
+    {
+        $rel = true === $rel ? '' : trim($rel, " \n\r\t\v\0\f");
+
+        return preg_match('/(?:^|\s)nofollow(?:\s|$)/i', $rel) ? $rel : ltrim($rel . ' nofollow');
     }
 
     /**

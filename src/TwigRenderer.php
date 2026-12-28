@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JDZ\Template;
 
 /**
@@ -13,36 +15,28 @@ namespace JDZ\Template;
  */
 class TwigRenderer
 {
-    /** Twig debug mode */
-    protected bool $debug;
-    /** Twig cache directory, null for no cache; read by loadTwig() */
-    public ?string $cacheDir;
     /** Root folder of the Twig loader, layouts in its `views/` subfolder; set before loadTwig() */
     public string $layoutPath;
-    /** Not read by this class */
-    public string $layoutFolder;
     /** Timezone of the Twig date filter, the PHP default one at construction; read by loadTwig() */
     public string $timezone;
     /** Resolved layout template name (`views/<layout>.tmpl`), set by loadTwig() */
-    public string $layout;
+    public protected(set) string $layout;
     /** @var array<string, mixed> Variables passed to the layout by render() */
     public array $data = [];
     /** @var list<string> Candidate layout names, first existing file wins; set before loadTwig() */
     public array $viewLayouts = [];
 
-    /** Not read by this class */
-    protected string $template;
     /** Twig environment, created by loadTwig() */
     protected \Twig\Environment $twig;
 
     /**
      * @param bool $debug Twig debug mode
-     * @param string|null $cacheDir Twig cache directory, null for no cache
+     * @param string|null $cacheDir Twig cache directory, null for no cache; read by loadTwig()
      */
-    public function __construct(bool $debug = false, ?string $cacheDir = null)
-    {
-        $this->debug = $debug;
-        $this->cacheDir = $cacheDir;
+    public function __construct(
+        protected bool $debug = false,
+        public ?string $cacheDir = null,
+    ) {
         $this->timezone = \date_default_timezone_get();
     }
 
@@ -56,10 +50,9 @@ class TwigRenderer
      * timezone property; the Twig debug extension is always added. The public
      * properties are read here: set them before the call.
      *
-     * @return static
      * @throws \RuntimeException When no layout file exists
      */
-    public function loadTwig()
+    public function loadTwig(): static
     {
         $this->layout = $this->getViewFile($this->viewLayouts);
 
@@ -68,7 +61,7 @@ class TwigRenderer
             'cache' => $this->cacheDir ?? false,
         ]);
 
-        $core = $this->twig->getExtension("\\Twig\\Extension\\CoreExtension");
+        $core = $this->twig->getExtension(\Twig\Extension\CoreExtension::class);
         $core->setDateFormat('d/m/Y H:i', '%d days');
         $core->setTimezone($this->timezone);
 
@@ -81,10 +74,8 @@ class TwigRenderer
      * Adds an extension to the Twig environment; call it after loadTwig() and before
      * render().
      *
-     * @param \Twig\Extension\ExtensionInterface $extension
-     * @return static
      */
-    public function addTwigExtension(object $extension)
+    public function addTwigExtension(\Twig\Extension\ExtensionInterface $extension): static
     {
         $this->twig->addExtension($extension);
         return $this;

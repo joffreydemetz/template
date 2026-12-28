@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JDZ\Template\Tests;
 
 use JDZ\Template\ViewData;
@@ -65,5 +67,13 @@ class ViewDataTest extends TestCase
         $all = $this->view->all();
         $this->assertSame('has value', $all['i18n']['explicit_key']);
         $this->assertArrayHasKey('implicit_key', $all['i18n']);
+    }
+
+    /** strict_types: a number is kept as its text, as before */
+    public function testATextThatIsNoString(): void
+    {
+        $data = (new ViewData())->addJsTranslations(['MAX' => 5, 'LIST', 404]);
+
+        $this->assertSame(['MAX' => '5', 'LIST' => null, 404 => null], $data->get('i18n'));
     }
 }

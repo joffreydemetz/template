@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JDZ\Template\Tests;
 
 use JDZ\Template\MetasData;
@@ -74,5 +76,14 @@ class MetasDataTest extends TestCase
         $this->metas->erase('robots');
 
         $this->assertArrayNotHasKey('robots', $this->metas->all());
+    }
+
+    /** strict_types: a key PHP turned into an int, a default that is no string */
+    public function testNumericKeysAndDefaults(): void
+    {
+        $this->metas->sets(['404' => 'x', 'n' => 5])->def('404', 'y')->def('zero', 0)->def('none', null);
+
+        $this->assertSame([404 => 'x', 'n' => 5, 'zero' => '0', 'none' => ''], $this->metas->all());
+        $this->assertSame([], $this->metas->erase('404')->erase('n')->erase('zero')->erase('none')->erase('unknown')->all());
     }
 }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JDZ\Template;
 
 /**
@@ -12,15 +14,14 @@ namespace JDZ\Template;
 class MetasData
 {
     /** @var array<string, mixed> Metas by key */
-    public array $data = [];
+    public protected(set) array $data = [];
 
     /**
      * Merges an array into the metas with array_replace_recursive().
      *
      * @param array<string, mixed> $data
-     * @return static
      */
-    public function append(array $data)
+    public function append(array $data): static
     {
         $this->data = array_replace_recursive($this->data, $data);
         return $this;
@@ -30,22 +31,19 @@ class MetasData
      * Sets several metas through set().
      *
      * @param array<string, mixed> $properties
-     * @return static
      */
-    public function sets(array $properties)
+    public function sets(array $properties): static
     {
         foreach ($properties as $key => $value) {
-            $this->set($key, $value);
+            $this->set((string) $key, $value);
         }
         return $this;
     }
 
     /**
      * Sets a meta, replacing any previous value.
-     *
-     * @return static
      */
-    public function set(string $key, mixed $value)
+    public function set(string $key, mixed $value): static
     {
         $this->data[$key] = $value;
         return $this;
@@ -53,26 +51,17 @@ class MetasData
 
     /**
      * Returns a meta, or $default when it is missing or null.
-     *
-     * @return mixed
      */
-    public function get(string $key, mixed $default = null)
+    public function get(string $key, mixed $default = null): mixed
     {
-        if ($this->has($key)) {
-            return $this->data[$key];
-        }
-
-        return $default;
+        return $this->data[$key] ?? $default;
     }
 
     /**
      * Makes sure a meta is set: a missing or null meta gets $default cast to a string,
      * a set one is kept.
-     *
-     * @param string|int|float|bool|\Stringable|null $default
-     * @return static
      */
-    public function def(string $key, $default = '')
+    public function def(string $key, string|int|float|bool|\Stringable|null $default = ''): static
     {
         $value = $this->get($key, (string) $default);
         $this->set($key, $value);
@@ -84,23 +73,15 @@ class MetasData
      */
     public function has(string $key): bool
     {
-        if (isset($this->data[$key])) {
-            return true;
-        }
-
-        return false;
+        return isset($this->data[$key]);
     }
 
     /**
      * Removes a meta, a meta holding null included.
-     *
-     * @return static
      */
-    public function erase(string $key)
+    public function erase(string $key): static
     {
-        if (array_key_exists($key, $this->data)) {
-            unset($this->data[$key]);
-        }
+        unset($this->data[$key]);
 
         return $this;
     }

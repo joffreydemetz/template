@@ -10,9 +10,9 @@ composer require jdz/template
 
 ## Requirements
 
-- PHP 8.2 or higher (tested on 8.2 to 8.6)
-- jdz/data ^2.0
-- twig/twig ^3.31.1
+- PHP 8.5 or higher (tested on 8.5 and 8.6); on PHP 8.2 to 8.4, use `^1.1`
+- jdz/data ^3.0
+- twig/twig ^3.32.1
 
 ## Usage
 
@@ -59,9 +59,9 @@ Namespace `JDZ\Template\`.
 | `ViewData` | `JDZ\Utils\Data` for a view, with `addJsTranslation()` / `addJsTranslations()` (stored under `i18n`). |
 | `MetasData` | Page metadata bag (title, description, Open Graph…): `set()`, `sets()`, `append()`, `get()`, `def()`, `has()`, `erase()`, `all()`. |
 | `TwigRenderer` | `new TwigRenderer(bool $debug = false, ?string $cacheDir = null)`; set `layoutPath`, `viewLayouts`, `data` (and optionally `timezone`), then `loadTwig()`, `addTwigExtension()`, `render()`. Views are resolved as `<layoutPath>/views/<layout>.tmpl`, first match wins. |
-| `Extension\MergeAttributesTwigExtension` | Twig function `mergeHtmlAttributes(attrs)` — renders an attribute map as ` key="value"` pairs. An array value is joined with spaces, duplicates removed (`class`, `rel`…); every value is HTML-escaped (`ENT_QUOTES`, without re-encoding entities already in it); a key that is not an HTML attribute name is dropped. |
+| `Extension\MergeAttributesTwigExtension` | Twig function `mergeHtmlAttributes(attrs)` — renders an attribute map as ` key="value"` pairs. An array value is joined with spaces, duplicates removed (`class`, `rel`…); every value is HTML-escaped (`ENT_QUOTES`, without re-encoding entities already in it); `true` is a bare attribute (`disabled`) and `false` leaves it out, except where the word is the value (`aria-*`, `data-*`, `contenteditable`, `draggable`, `spellcheck`, `writingsuggestions`); a key that is not an HTML attribute name is dropped. |
 | `Extension\RendererExtension` | Post-render hook (`Contract\RendererExtensionInterface::render(string $body): string`); the base class returns the body unchanged. |
-| `Extension\NoFollowLinksRendererExtension` | Post-render pass over `mailto:` and `tel:` links: it sets `target="_blank"` and `rel="nofollow"` (replacing a `target` or `rel` already there) and keeps the link's other attributes, written double-quoted. Every other anchor is left byte-identical; external links do not get `nofollow`. |
+| `Extension\NoFollowLinksRendererExtension` | Post-render pass over `mailto:` and `tel:` links: it sets `target="_blank"` (replacing a `target` already there), adds `nofollow` to the `rel`, and keeps the link's other attributes, written double-quoted. Every other anchor is left byte-identical; external links do not get `nofollow`. |
 
 ## Examples
 
@@ -81,7 +81,7 @@ composer test
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md); [UPGRADE.md](UPGRADE.md) lists what 2.0.0 changes.
+See [CHANGELOG.md](CHANGELOG.md); [UPGRADE.md](UPGRADE.md) to move from 1.x to 2.0.0.
 
 ## License
 

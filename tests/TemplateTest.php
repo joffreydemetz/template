@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JDZ\Template\Tests;
 
 use JDZ\Template\Template;
@@ -170,5 +172,21 @@ class TemplateTest extends TestCase
         $template->load();
 
         $this->assertSame('page', $template->getData()->get('bodyclass'));
+    }
+
+    /** 2.0.0: what load() works with is set through the constructor and the setters */
+    public function testThePropertiesAreReadOnlyFromOutside(): void
+    {
+        $template = (new class ('home') extends Template {})->setTheme('dark');
+        $this->assertSame(['home', 'dark'], [$template->name, $template->theme]);
+
+        foreach (['name' => 'x', 'theme' => 'x', 'data' => new TemplateData()] as $property => $value) {
+            try {
+                $template->{$property} = $value;
+                $this->fail($property . ' was written');
+            } catch (\Error $e) {
+                $this->assertStringContainsString('Cannot modify', $e->getMessage());
+            }
+        }
     }
 }

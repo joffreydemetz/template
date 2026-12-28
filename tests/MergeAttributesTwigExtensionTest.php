@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JDZ\Template\Tests;
 
 use JDZ\Template\Extension\MergeAttributesTwigExtension;
@@ -38,15 +40,21 @@ class MergeAttributesTwigExtensionTest extends TestCase
         $this->assertStringContainsString('class="btn primary"', $result);
     }
 
+    /** 2.0.0: a boolean attribute is on when present, whatever its value (they were ="true" and ="false") */
     public function testMergeHtmlAttributesWithBoolValues(): void
     {
-        $functions = $this->ext->getFunctions();
-        $callable = $functions[0]->getCallable();
+        $this->assertSame(' disabled required', MergeAttributesTwigExtension::merge(['disabled' => true, 'hidden' => false, 'required' => true]));
+        $this->assertSame('', MergeAttributesTwigExtension::merge(['checked' => false]));
+    }
 
-        $result = $callable(['disabled' => true, 'hidden' => false]);
-
-        $this->assertStringContainsString('disabled="true"', $result);
-        $this->assertStringContainsString('hidden="false"', $result);
+    /** the attributes whose value is the word itself */
+    public function testTheWordIsKeptWhereItIsTheValue(): void
+    {
+        $this->assertSame(
+            ' data-x="false" aria-expanded="false" ARIA-busy="true" draggable="false" spellcheck="true" contenteditable="false"',
+            MergeAttributesTwigExtension::merge(['data-x' => false, 'aria-expanded' => false, 'ARIA-busy' => true, 'draggable' => false, 'spellcheck' => true, 'contenteditable' => false]),
+        );
+        $this->assertSame(' data', MergeAttributesTwigExtension::merge(['data' => true, 'draggables' => false]));
     }
 
     public function testMergeHtmlAttributesEmptyReturnsEmptyString(): void
